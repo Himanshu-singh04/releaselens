@@ -212,8 +212,14 @@ imports and invokes no Store, persisted Report or release package. It displays o
 deltas, reasons, citations and coverage with terminal control characters escaped; it does
 not satisfy RL-008/011 publication. The Report shape and persistence obligations below
 remain the customer-product contract. No field or schema-version literal changes for the demo.
-The [roadmap exception](roadmap.md#ordered-milestones) changes sequencing only within that scope;
-the bounds and original 60-second deadline below still apply. Enforcement is unverified.
+The [roadmap exception](roadmap.md#ordered-milestones) changes sequencing only within that scope.
+The founder later adopted [T1's full clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause):
+one 60-second monotonic decision budget from earliest demo application entry, with observed-expiry
+E_LIMIT/exit4 when control permits, no further normal work/output and discarded un-emitted output.
+Its startup/suspend, partial-output, final-race and best-effort cleanup/cancellation limits apply;
+visible output requires the process outcome too. T1 gives up the demo hard-completion guarantee.
+Implementation and verification remain unperformed. All numeric bounds below and the separate
+customer hard deadline remain unchanged; no customer privacy/binding/publication gate is waived.
 
 | Shape | Exact fields |
 | --- | --- |
@@ -281,7 +287,9 @@ per artifact array, including embedded suite arrays. All byte bounds are inclusi
 Measure token spans before decoding and decoded totals after content validation. Whitespace/
 escape-heavy exports can exceed limits despite equal decoded content; re-encoding changes byte hashes.
 Apply case/assertion limits to embedded snapshots too. Reject excess before full allocation
-where possible; runtime must independently enforce a 60-second comparison deadline.
+where possible; the customer runtime must independently enforce a 60-second comparison deadline.
+That customer obligation remains unmet. Only the fixed bundled synthetic terminal demo uses
+the adopted T1 decision budget above; D1–D3 and customer-product D4 remain unadopted.
 No archives, symlinks, recursive discovery, external URI dereferencing, or automatic migrations.
 New major schemas require explicit conversion to a new file with old/new hashes recorded;
 preserve originals. Never partially interpret an unsupported schema as an empty passing suite.

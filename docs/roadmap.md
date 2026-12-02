@@ -9,7 +9,9 @@ conditionally accepting the direction with validation gates still open.
 The founder subsequently adopted N1–N4 and the synthetic-terminal exception below;
 [B0d](decisions/005-adopted-policy-reconciliation.md) records exact authority; reconciliation
 merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19).
-D1–D4 remain unadopted; the B0c packet's recommendation bundle was not adopted.
+D1–D3 and customer-product D4 remain unadopted; the B0c recommendation bundle was not adopted.
+The founder adopted [T1](decisions/016-synthetic-demo-timeout.md) on 2026-11-23 for the fixed
+synthetic demo only; its implementation and verification remain unperformed.
 None completes M0 or delivers a product milestone. Dependencies are gates, not calendar promises. Scope is in the
 [PRD](product.md), contracts in the [SDD](specs/001-mvp/solution-design.md), tests in
 [testing](testing.md), and local execution/recovery in [operations](operations.md).
@@ -27,8 +29,16 @@ founder separately authorized [B1 source-only specifications](fixtures/mvp-cases
 [issue #20](https://github.com/Himanshu-singh04/releaselens/issues/20); independent review is pending.
 Encoding and implementation remain unauthorized. Later pure work needs scoped
 runtime/JCS/replacement N2/expanded N4 validation and its own bounded implementation permission.
-The original 60-second deadline remains for the demo; unverified terminal-I/O/scheduling
-completion is a blocker to claiming readiness, not adoption of D4. AI deferral is adopted.
+The [exact adopted T1 clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
+replaces only the demo's hard 60-second completion obligation with one monotonic decision
+budget from earliest application entry and observed-expiry E_LIMIT/exit4 when control permits.
+It requires suppression of further normal work/output and discarding un-emitted output;
+startup/suspend, partial-output and best-effort cancellation/cleanup limits remain explicit.
+Policy adoption supplies no terminal implementation evidence or permission. The unperformed
+[T1 controls](testing.md#synthetic-terminal-demo-acceptance-unperformed), eight-row/citation/
+coverage/escaping/ten-repeat/independent-triage obligations need a later separately approved
+scope. Customer hard-deadline/privacy/binding/fatal-marker/storage gates remain unchanged
+and unmet; customer-product D4 is not adopted. AI deferral is adopted.
 
 | Milestone | Depends on | Observable exit evidence | Exclusions |
 | --- | --- | --- | --- |

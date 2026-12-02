@@ -84,8 +84,43 @@ evidence stays unknown. A missing negative observation cannot pass `not_contains
 No customer/path import, Store, persisted report or release package is permitted in this lane.
 Terminal acceptance does not pass full T-07/09 publication or complete RL-008/011 or M0/M1–M4.
 Later pure slices require scoped runtime/JCS/new N2/N4 validation and separate implementation
-permission; unchanged bounds/deadline obligations remain. The customer test matrix still applies
+permission; numeric bounds remain unchanged, and the adopted T1 clause below governs demo timeout.
+The customer hard deadline remains unchanged and unmet. The customer test matrix still applies
 to that later product; R5/R7 and fatal-marker oracles are not weakened by this display-only scope.
+
+The founder adopted [T1's full clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
+on 2026-11-23 for this fixed bundled demo only. It gives up guaranteed completion within 60 seconds.
+**All T1 controls below are prospective and unperformed**, not implementation or passing evidence:
+
+- Start one 60-second monotonic budget at earliest application entry, before input loading/
+  validation, comparison, Result hashing and rendering. Test one unchanged deadline across
+  every stage; disclose interpreter startup outside the interval. Document and test the
+  selected clock/suspend behavior on the retained runtime; monotonicity does not guarantee
+  real elapsed-time accounting across suspension.
+- Inject expiry before load/validate/compare/hash/render/write, between bounded computation/
+  output chunks, and after each potentially blocking stage returns. Once observed, initiate
+  no further normal comparison/rendering/table/Result/footer work or output, discard un-emitted
+  output, and require fixed E_LIMIT/exit4 when control permits. No partial semantic success:
+  timeout/resource failure never becomes pass, unknown or a normal comparison exit.
+- Exercise slow/blocked output that returns after expiry, recording exact accepted bytes and
+  partial-output state. Detect timeout on return even with apparently complete output; suppress
+  remaining normal output. Exercise the check-to-write race without claiming pre-expiry writes
+  cannot arrive later. Checks do not make final check-to-write or check-to-exit atomic.
+- Cover full-buffer, partial-write, error and closed-output conditions, including best-effort
+  diagnostics, cleanup and cancellation delays. Already emitted bytes cannot be retracted;
+  require process outcome alongside the table/footer. Separate deterministic fake-clock/writer
+  controls from later separately authorized real pipe/process tests. No suspend/kernel-block
+  experiment is authorized by this reconciliation.
+- Independently observe elapsed time, expiry observation, output acceptance/partial state,
+  actual process exit and overshoot/cleanup latency; report unknown events as unknown. Record
+  elapsed times for successful ordinary demo runs too. Timer firing or a kill request does
+  not prove termination, delivery or cleanup; bytes before a later operational error do not
+  prove a successful 60-second run.
+
+Retain all eight-row/citation/count/coverage-loss/escaping/ten-repeat/independent-triage
+obligations above. T1 controls replace none of them and cannot pass the former hard-completion
+oracle or full customer T-08/09. D1–D3 and customer-product D4 remain unadopted. Exact terminal
+API, output grammar, chunk bounds, process control and executable tests need a later approved scope.
 
 ## Fixtures and review discipline
 
@@ -145,15 +180,15 @@ text in diagnostics, including secret-like argv and unknown JSON keys.
 
 ## Proposed measurements and gates
 
-The original 60-second comparison deadline remains an obligation for the synthetic demo too.
-D4 is unadopted: observed-expiry checks/best-effort cancellation are not a substitute for
-enforcement. Blocking terminal I/O and scheduling leave hard completion unverified; report
-the conflict before later implementation authorization rather than infer a demo waiver.
+The adopted [T1 decision](decisions/016-synthetic-demo-timeout.md) resolves the demo-policy
+conflict by giving up its hard 60-second completion guarantee. Its observed-expiry decision
+budget and controls above remain unimplemented/unperformed. The original customer hard
+deadline remains unchanged and unmet; D1–D3 and customer-product D4 remain unadopted.
 
 Nothing here is measured. On a 100-case/10-assertion fixture with <=10 MiB total inputs,
 target <=10 seconds and <=512 MiB peak RSS for each of 10 local runs. Proposed hard limits
-are in the contract, including a 60-second deadline. A resource failure is an operational
-error, never a comparison pass. Report both cold and warm pendrive readings and outliers.
+for the customer product are in the contract, including a 60-second deadline. A resource
+failure is an operational error, never a comparison pass. Report both cold and warm pendrive readings and outliers.
 Observed 16 GiB RAM/8 logical CPUs describes the host, not capacity or an achievable SLA.
 Required CI uses synthetic data, no paid inference/hosting, no model downloads, and existing
 allocation only; if that allocation is exhausted, stop and report instead of buying capacity.

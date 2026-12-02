@@ -6,7 +6,9 @@ was conditionally accepted in [PR #11](https://github.com/Himanshu-singh04/relea
 technical validation gates remain open and M0 is incomplete.
 The founder adopted exact N1–N4 and synthetic-terminal scope/sequence/AI deferral on 2026-11-20.
 [B0d](decisions/005-adopted-policy-reconciliation.md) records authority; normative reconciliation
-merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19). D1–D4 remain unadopted.
+merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19).
+The founder adopted [T1](decisions/016-synthetic-demo-timeout.md) for the fixed synthetic demo
+on 2026-11-23; D1–D3 and customer-product D4 remain unadopted. T1 enforcement is unperformed.
 Adoption is not tested enforcement or task authorization; [B1](fixtures/mvp-cases.md) has separate source-only permission.
 Requirements describe intended behavior, not delivered functionality. No product runtime or tests exist.
 See [solution design](specs/001-mvp/solution-design.md), [contract](evidence-contract.md),
@@ -58,8 +60,14 @@ subject/value/source/time eligibility and missing-negative-observation rules. No
 The demo tests understanding of evidence gaps; it establishes neither demand nor policy truth.
 No Store, persisted report or release package; arbitrary imports, durable recovery, HTML/JSON,
 installer/pilots, adapters, database/server, AI and live actions remain deferred. Public synthetic
-source may stay on the checkout, without qualifying it for customer evidence. The original
-60-second deadline remains; any unresolved enforcement conflict blocks that inference of readiness.
+source may stay on the checkout, without qualifying it for customer evidence.
+The [exact adopted T1 clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
+sets one 60-second monotonic decision budget from earliest application entry for this demo.
+Observed expiry requires E_LIMIT/exit4 when control permits, no further normal work/output,
+and discarding un-emitted output. Startup/suspend, partial-output and best-effort cleanup/
+cancellation limits apply; callers must observe process outcome as well as visible output.
+T1 gives up guaranteed completion within 60 seconds for the demo; its implementation and
+verification remain unperformed. The customer hard deadline remains unchanged and unmet.
 
 The customer workflow remains separately gated:
 

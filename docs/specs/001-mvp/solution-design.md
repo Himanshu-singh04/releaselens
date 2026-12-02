@@ -15,6 +15,9 @@ The founder adopted N1–N4, conditional runtime direction, synthetic-terminal s
 and AI deferral; [B0d](../../decisions/005-adopted-policy-reconciliation.md) records exact authority
 and normative reconciliation merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19). Enforcement is unverified. The synthetic exception
 does not itself authorize implementation or close M0/M1–M4; D1–D4 remain unadopted.
+The founder later adopted [T1](../../decisions/016-synthetic-demo-timeout.md) for the fixed
+synthetic demo only; its implementation/verification remain unperformed. D1–D3 and
+customer-product D4 retain their unadopted status and unmet customer obligations.
 Product components, callable interfaces, directories and runtime qualification remain nonexistent.
 Template headings are retained verbatim, including bracketed example headings.
 
@@ -95,7 +98,10 @@ GitHub, vendors, customer agents, model providers, or business systems. Future a
 - Later separately authorized pure Contract/Evaluator/terminal-renderer slices need scoped runtime/JCS/new N2/N4 validation;
   they may precede native storage/full packaging only for bundled reviewed synthetic inputs. No customer/path imports,
   Store, persisted report or release package. M0/M1–M4 stay incomplete; all customer gates still apply.
-- No waiver of the 60-second deadline: terminal-I/O/scheduling enforcement remains unresolved; return conflicts before implementation permission.
+- The founder adopted [T1's full clause](../../decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
+  for the fixed demo only, giving up its hard 60-second completion guarantee. One monotonic
+  decision budget and observed-expiry behavior replace that demo obligation; implementation
+  and controls remain unperformed. Customer hard-deadline requirements remain unchanged/unmet.
 
 ### External Interfaces
 
@@ -138,6 +144,9 @@ Adopted synthetic interface scope: select the bundled example with fixed baselin
 display eight reviewed rows (including missing/changed), both outcomes, delta, reason, citations
 and expected-suite coverage, escaping terminal control characters. No user-supplied paths or
 customer evidence. This is not the customer publication summary with output_path above.
+T1 requires process outcome alongside visible output; a table/footer alone cannot establish
+successful completion. Ordinary successful runs keep normal comparison semantics/exit mapping;
+observed expiry is operational E_LIMIT/exit4 when control permits, never semantic unknown/pass.
 No executable demo command/grammar exists or is authorized here. Terminal display does not
 fulfill RL-008/011; immutable Report/marker shapes and the customer failure contract stay intact.
 
@@ -170,9 +179,10 @@ renderer before customer Store, under the explicit prerequisites above. The adop
 direction from [B0](../../decisions/001-runtime.md) is CPython 3.14.10 standard GIL with rfc8785
 0.1.4; the customer Store needs a narrow Darwin bridge. The earlier
 TypeScript/Node proposal remains a compared alternative. The native bridge stays in Store;
-no new service is proposed. Compatibility, storage guarantees and deadline enforcement
-remain blocked. This retains inspectable evidence at the cost of manual export preparation
-and narrow semantics; no hosting or inference is needed.
+no new service is proposed. Compatibility, storage guarantees and customer hard-deadline enforcement
+remain blocked; the demo's adopted T1 controls remain unimplemented/unperformed. This retains
+inspectable evidence at the cost of manual export preparation and narrow semantics; no hosting
+or inference is needed.
 No database is needed for bounded immutable comparisons; files simplify portability but
 make concurrent editing and large datasets deliberately unsupported. AI deferral beyond
 deterministic/pilot gates is adopted; no AI runtime/model or implementation is authorized.
@@ -299,8 +309,12 @@ of the evaluator, so snapshots cannot merely bless implementation output.
 
 #### Primary Flow: [Main User Action]
 
-Synthetic path: select bundled fixed baseline/candidate; validate against the adopted contract;
-compare in memory; display outcomes/deltas/reasons/citations/coverage with control characters
+Synthetic path: start the single T1 monotonic 60-second budget at earliest application entry,
+before loading bundled inputs, validation, comparison, Result hashing or rendering. Disclose
+interpreter startup outside that interval; document/test clock and suspend behavior. Check
+expiry before/after potentially blocking stages and between bounded computation/output chunks;
+never reset or extend the deadline. Select bundled fixed baseline/candidate; validate against
+the adopted contract; compare in memory; display outcomes/deltas/reasons/citations/coverage with control characters
 escaped. No path import, Store, persistence, agent or model call. Subject/value evidence must
 bind to the same eligible record; request-only and missing negative observations stay unknown.
 Customer flow (separately gated):
@@ -315,8 +329,15 @@ Customer flow (separately gated):
 ### Error Handling
 
 The customer publication behaviors below remain unchanged; the demo cannot create a marker
-or claim publication success. Fatal errors do not become comparison passes, and the original
-resource/deadline obligation remains for both scopes. D3/D4 replacements are unadopted.
+or claim publication success. Customer hard-deadline and fatal-marker obligations remain unmet;
+D1–D3 and customer-product D4 are unadopted. Numeric resource bounds remain for both scopes.
+Under T1, observed demo expiry means no further normal comparison/rendering/table/Result/footer
+work or output; discard un-emitted output and report fixed E_LIMIT/exit4 when control permits.
+A late-returning stage is a timeout even with apparently complete output. Already emitted bytes
+cannot be retracted; final check-to-write/check-to-exit races are not atomic. Diagnostics,
+cleanup and cancellation/watchdog signals are best effort, with no guaranteed syscall-return,
+process-exit or stdout/stderr-delivery deadline. Never turn timeout/resource failure into pass,
+unknown or a normal comparison exit. The full T1 clause controls; implementation is unperformed.
 
 | Class / code | Behavior and recovery |
 | --- | --- |
@@ -419,7 +440,10 @@ gates, not a request to reapprove that research. The [B0a protocol](../../decisi
 records unadopted D1–D4 and untested storage obligations. B0d records the later numeric and
 synthetic-only decisions; no whole-ADR/product-readiness approval follows. Pure work has the
 scoped exception/prerequisites above; customer runtime/storage work retains full gates.
-The original hard deadline remains unverified, including blocked terminal I/O; do not infer D4.
+The adopted [T1 decision](../../decisions/016-synthetic-demo-timeout.md) resolves only the
+demo-policy conflict, giving up hard completion while retaining observed-expiry obligations.
+Customer hard deadlines remain unchanged and unmet, including blocked I/O; customer-product D4
+remains unadopted. No T1 implementation or verification follows from this policy decision.
 
 - [ ] ADR-1 Runtime/package: **conditional direction adopted**, CPython 3.14.10 standard GIL /
   rfc8785 0.1.4 per [B0](../../decisions/001-runtime.md); **unqualified** pending scoped JCS/new N2/N4
@@ -454,16 +478,29 @@ Adopted demo criteria and retained customer targets are unmeasured. Q1: identica
 (T-06). Q2: no missing-evidence pass in reviewed negative corpus (T-03/04/05). Q3: 100-case,
 10-assertion/case, <=10 MiB total input comparison <=10 seconds and <=512 MiB peak RSS in
 10 trials on the observed Mac (T-08); record cold/warm disk conditions, not just averages.
-Q4: enforce contract limits/60-second deadline with no complete partial report (T-08/09).
+Q4 (customer): enforce contract limits/60-second deadline with no complete partial report (T-08/09).
 Q5: zero outbound requests and zero script execution during comparison/report inspection
 (T-07). Q6: first synthetic comparison <=15 minutes, triage <=10 minutes in four of six
 pilot sessions (T-10). Q7: costs $0 new hosting/inference (T-12); no paid CI expansion.
+
+For the fixed demo, T1 requires independent elapsed/process/output observations, expiry,
+accepted/partial output, actual exit and overshoot/cleanup latency; report unknowns and
+ordinary successful elapsed times. Timer firing, a kill request or visible bytes before a
+later operational error do not establish a successful 60-second run. All prospective T1
+[controls](../../testing.md#synthetic-terminal-demo-acceptance-unperformed) remain unperformed:
+stage/chunk/after-return expiry, slow/blocked/full-buffer/partial/error/closed output,
+check-to-write races, one unchanged deadline and clock/suspend behavior. Fake-clock/writer
+tests and later authorized real pipe/process tests have distinct evidence limits. No suspend/
+kernel-block experiment is authorized here; no former hard-completion or customer T-08/09 pass.
 
 ## Acceptance Criteria
 
 - [ ] Synthetic demo only: eight reviewed bundled rows including missing/changed, fixed baseline/
   candidate, escaped terminal outcomes/deltas/reasons/citations/coverage; ten identical Result hashes
   and independent explanation of regression/coverage loss. Full customer criteria below remain open.
+- [ ] Synthetic demo only: implement the full adopted T1 clause and independently verify all
+  prospective controls above, retaining eight-row/citation/coverage/escaping/ten-repeat/triage
+  obligations. Policy adoption is not a passed timeout test or hard-completion guarantee.
 - [ ] WHEN a reviewed suite is supplied, THE SYSTEM SHALL validate identity, sources, hashes,
   and reference integrity before evaluating (RL-001, RL-002, RL-003; T-01/02).
 - [ ] IF evidence is insufficient, THEN THE SYSTEM SHALL preserve unknown and distinguish
