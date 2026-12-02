@@ -10,30 +10,35 @@ Compare a baseline and candidate agent against reviewed scenarios and produce an
 
 ## Status
 
-Repository foundation checks exist. The planning set merged in [PR #6](https://github.com/Himanshu-singh04/releaselens/pull/6), and App-rename corrections merged in [PR #8](https://github.com/Himanshu-singh04/releaselens/pull/8). [B0 research](docs/decisions/001-runtime.md) was conditionally accepted in PR #11; product pins and M0 remain unvalidated. [B0a storage documentation](docs/decisions/002-storage-protocol.md) was accepted in [PR #13](https://github.com/Himanshu-singh04/releaselens/pull/13); customer implementation remains NO-GO. [B0b JSON/JCS research](docs/decisions/003-json-conformance.md) exercises finite synthetic vectors on installed Python. No application commands, product tests, model integration, or release artifacts exist.
+The fixed [synthetic terminal demo](docs/synthetic-demo.md) is implemented and worker-tested;
+independent coordinator acceptance and blind triage remain pending. **A complete ordinary
+run exits 1 because the fixed candidate fails; operational failure exits 4.** Pure
+Contract/evaluation/comparison tests exist. No customer importer, Report writer, model
+integration or release package is supplied. [Decision017](docs/decisions/017-synthetic-terminal-demo.md)
+records the approved T2 boundary and evidence limits.
 
 The accepted [B0c packet](docs/decisions/004-mvp-decision.md) is historical. The founder later
 adopted exact N1–N4 and a synthetic-terminal scope/sequence exception with AI deferred;
 [B0d](docs/decisions/005-adopted-policy-reconciliation.md) records those decisions; normative
 reconciliation merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19).
-B1 source-only definitions are separately authorized in [issue #20](https://github.com/Himanshu-singh04/releaselens/issues/20)
-and await independent review. Enforcement and runtime qualification remain unverified.
+The B1 paper definitions and B2–B4 pure synthetic slices precede this terminal adapter;
+their historical records retain their original review-time status. Customer runtime/storage qualification remains incomplete.
 Only separately authorized synthetic work can use the exception; customer implementation stays
-blocked. D1–D4 remain unadopted, noowners storage ineligible, and M0/M1–M4 incomplete.
+blocked. D1–D3/customer D4 remain unadopted, noowners storage ineligible, and M0/M1–M4 incomplete.
 
 ## Product planning
 
 - [Product requirements](docs/product.md): user workflow, stable requirement IDs, scope, and demand/pricing hypotheses.
 - [MVP solution design](docs/specs/001-mvp/solution-design.md): proposed architecture, interfaces, pending ADRs, and acceptance mapping.
 - [Evidence contract](docs/evidence-contract.md): provenance, reference integrity, tri-state results, and comparison coverage.
-- [Eight synthetic source cases](docs/fixtures/mvp-cases.md) and [expectations](docs/fixtures/mvp-expectations.md): B1 paper specifications, without encoded fixtures or executed product tests.
+- [Eight synthetic source cases](docs/fixtures/mvp-cases.md) and [expectations](docs/fixtures/mvp-expectations.md): unchanged B1 paper specifications underlying the fixed fixtures.
 - [Roadmap](docs/roadmap.md): ordered milestones and bounded proposed tasks.
 - [Testing and evaluation](docs/testing.md): planned product checks, AI gates, and unmeasured targets.
 - [Local operations](docs/operations.md): actual storage placement, proposed packaging, recovery, and cost constraints.
 - [B0 runtime recommendation](docs/decisions/001-runtime.md): Python/Node comparison, observed storage blocker, candidate pins and pending ADR dispositions.
 - [B0a storage protocol](docs/decisions/002-storage-protocol.md): proposed native ABI, target eligibility, fault matrix and explicit no-go guarantees.
 - [Adopted policy and reconciliation](docs/decisions/005-adopted-policy-reconciliation.md): exact authority, clause/file trace, synthetic exception and retained customer gates.
-- [T1 synthetic-demo timeout policy](docs/decisions/016-synthetic-demo-timeout.md): founder-adopted decision budget, lost demo hard-completion guarantee, unperformed controls and unchanged customer deadline.
+- [T1 synthetic-demo timeout policy](docs/decisions/016-synthetic-demo-timeout.md): founder-adopted decision budget and unchanged customer deadline; T2 controls are in [Decision017](docs/decisions/017-synthetic-terminal-demo.md).
 
 ## Development workspace
 

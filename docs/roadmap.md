@@ -11,7 +11,8 @@ The founder subsequently adopted N1–N4 and the synthetic-terminal exception be
 merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19).
 D1–D3 and customer-product D4 remain unadopted; the B0c recommendation bundle was not adopted.
 The founder adopted [T1](decisions/016-synthetic-demo-timeout.md) on 2026-11-23 for the fixed
-synthetic demo only; its implementation and verification remain unperformed.
+synthetic demo only; [T2](decisions/017-synthetic-terminal-demo.md) now supplies the
+fixed implementation and worker controls, pending independent review and blind triage.
 None completes M0 or delivers a product milestone. Dependencies are gates, not calendar promises. Scope is in the
 [PRD](product.md), contracts in the [SDD](specs/001-mvp/solution-design.md), tests in
 [testing](testing.md), and local execution/recovery in [operations](operations.md).
@@ -27,17 +28,18 @@ persisted report or release package. M0/M1–M4 remain incomplete.”
 This changes task ordering, not the customer milestone exits below. After merged #19, the
 founder separately authorized [B1 source-only specifications](fixtures/mvp-cases.md) in
 [issue #20](https://github.com/Himanshu-singh04/releaselens/issues/20); independent review is pending.
-Encoding and implementation remain unauthorized. Later pure work needs scoped
-runtime/JCS/replacement N2/expanded N4 validation and its own bounded implementation permission.
+Later B2–B4 pure slices were separately authorized and precede the fixed T2 adapter;
+this ordering grants no broader implementation authority. Each new slice still needs
+its own bounded permission and applicable runtime/numeric validation.
 The [exact adopted T1 clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
 replaces only the demo's hard 60-second completion obligation with one monotonic decision
 budget from earliest application entry and observed-expiry E_LIMIT/exit4 when control permits.
 It requires suppression of further normal work/output and discarding un-emitted output;
 startup/suspend, partial-output and best-effort cancellation/cleanup limits remain explicit.
-Policy adoption supplies no terminal implementation evidence or permission. The unperformed
+Policy adoption supplied no terminal implementation evidence or permission. The
 [T1 controls](testing.md#synthetic-terminal-demo-acceptance-unperformed), eight-row/citation/
-coverage/escaping/ten-repeat/independent-triage obligations need a later separately approved
-scope. Customer hard-deadline/privacy/binding/fatal-marker/storage gates remain unchanged
+coverage/escaping/ten-repeat obligations now have separately approved T2 worker evidence;
+independent triage remains pending. Customer hard-deadline/privacy/binding/fatal-marker/storage gates remain unchanged
 and unmet; customer-product D4 is not adopted. AI deferral is adopted.
 
 | Milestone | Depends on | Observable exit evidence | Exclusions |
@@ -56,7 +58,8 @@ An owner may reject or change proposals; update dependent docs and obtain fresh 
 
 ## Issue-ready task slices
 
-B0–B1 below have linked issues; B2–B9 remain proposed tasks, not created/authorized issues.
+B0–B9 rows retain the original backlog descriptions. B2–B4 pure synthetic slices
+subsequently landed; T2 is the approved terminal exception, not B5 Report publication.
 Every implementation PR
 must carry a bounded scope, requirement IDs, expected test outcomes, and review evidence.
 

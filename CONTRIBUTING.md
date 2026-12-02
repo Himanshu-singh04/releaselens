@@ -1,6 +1,8 @@
 # Contributing
 
-ReleaseLens is at the repository-foundation stage. No application commands or release artifacts exist yet.
+ReleaseLens has pure synthetic Contract/evaluation/comparison tests and the fixed
+[terminal demo](docs/synthetic-demo.md). Independent T2 acceptance is pending;
+customer interfaces and release artifacts remain unavailable.
 
 1. Open an issue with the problem, scope, acceptance criteria, and verification plan.
 2. Branch from current `main`, using `feat/`, `fix/`, `docs/`, or `chore/`.

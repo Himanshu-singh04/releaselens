@@ -16,9 +16,11 @@ and AI deferral; [B0d](../../decisions/005-adopted-policy-reconciliation.md) rec
 and normative reconciliation merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19). Enforcement is unverified. The synthetic exception
 does not itself authorize implementation or close M0/M1–M4; D1–D4 remain unadopted.
 The founder later adopted [T1](../../decisions/016-synthetic-demo-timeout.md) for the fixed
-synthetic demo only; its implementation/verification remain unperformed. D1–D3 and
+synthetic demo only; [T2](../../decisions/017-synthetic-terminal-demo.md) now supplies
+the fixed implementation and worker evidence, with independent acceptance pending. D1–D3 and
 customer-product D4 retain their unadopted status and unmet customer obligations.
-Product components, callable interfaces, directories and runtime qualification remain nonexistent.
+The pure synthetic modules and fixed [demo command](../../synthetic-demo.md) exist;
+customer interfaces, storage qualification and full product gates remain incomplete.
 Template headings are retained verbatim, including bracketed example headings.
 
 ## Validation Checklist
@@ -43,7 +45,8 @@ Template headings are retained verbatim, including bracketed example headings.
 
 CON-1 Agreed: independent local-first product; zero new initial hosting/inference expenditure.
 CON-2 Agreed: imported evidence is data; missing evidence is unknown; requests are not effects.
-CON-3 Current: repository contains foundation checks, not application code or runtime manifests.
+CON-3 Current: repository contains foundation checks, pure synthetic modules and the fixed
+terminal adapter; no released package or customer runtime qualification.
 CON-4 Current: source/docs and worker history/OpenAI OAuth are on the pendrive; Mac CPU/RAM
 executes processes. Coordinator history/App key remain on Mac; see [operations](../../operations.md).
 Worker provisioning does not establish product-private I/O: the observed pendrive is noowners.
@@ -93,15 +96,16 @@ GitHub, vendors, customer agents, model providers, or business systems. Future a
 
 - Must preserve: foundation checks, human review, independent product, and zero-spend constraint.
 - Can modify for B1/#20: eight source-only case/expectation definitions and minimal documentation status/navigation links.
-- Must not touch now: fixture encoding, source, experiments, installs, deployment, credentials or provisioning.
+- The original B1 scope excluded executable work. Approved T2 now adds only the fixed
+  terminal adapter/tests/supervisor and related docs/CI; fixtures and pure modules stay unchanged.
 - [B1 source-only definitions](../../fixtures/mvp-cases.md) have separate authorization after merged #19; independent review remains pending.
 - Later separately authorized pure Contract/Evaluator/terminal-renderer slices need scoped runtime/JCS/new N2/N4 validation;
   they may precede native storage/full packaging only for bundled reviewed synthetic inputs. No customer/path imports,
   Store, persisted report or release package. M0/M1–M4 stay incomplete; all customer gates still apply.
 - The founder adopted [T1's full clause](../../decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
   for the fixed demo only, giving up its hard 60-second completion guarantee. One monotonic
-  decision budget and observed-expiry behavior replace that demo obligation; implementation
-  and controls remain unperformed. Customer hard-deadline requirements remain unchanged/unmet.
+  decision budget and observed-expiry behavior replace that demo obligation; T2 implements
+  worker-tested controls, with independent review pending. Customer hard-deadline requirements remain unchanged/unmet.
 
 ### External Interfaces
 
@@ -180,7 +184,7 @@ direction from [B0](../../decisions/001-runtime.md) is CPython 3.14.10 standard 
 0.1.4; the customer Store needs a narrow Darwin bridge. The earlier
 TypeScript/Node proposal remains a compared alternative. The native bridge stays in Store;
 no new service is proposed. Compatibility, storage guarantees and customer hard-deadline enforcement
-remain blocked; the demo's adopted T1 controls remain unimplemented/unperformed. This retains
+remain blocked; the demo's adopted T1 controls now have scoped T2 worker evidence. This retains
 inspectable evidence at the cost of manual export preparation and narrow semantics; no hosting
 or inference is needed.
 No database is needed for bounded immutable comparisons; files simplify portability but
@@ -337,7 +341,7 @@ A late-returning stage is a timeout even with apparently complete output. Alread
 cannot be retracted; final check-to-write/check-to-exit races are not atomic. Diagnostics,
 cleanup and cancellation/watchdog signals are best effort, with no guaranteed syscall-return,
 process-exit or stdout/stderr-delivery deadline. Never turn timeout/resource failure into pass,
-unknown or a normal comparison exit. The full T1 clause controls; implementation is unperformed.
+unknown or a normal comparison exit. The full T1 clause controls; T2 independent acceptance is pending.
 
 | Class / code | Behavior and recovery |
 | --- | --- |
@@ -486,11 +490,12 @@ pilot sessions (T-10). Q7: costs $0 new hosting/inference (T-12); no paid CI exp
 For the fixed demo, T1 requires independent elapsed/process/output observations, expiry,
 accepted/partial output, actual exit and overshoot/cleanup latency; report unknowns and
 ordinary successful elapsed times. Timer firing, a kill request or visible bytes before a
-later operational error do not establish a successful 60-second run. All prospective T1
-[controls](../../testing.md#synthetic-terminal-demo-acceptance-unperformed) remain unperformed:
+later operational error do not establish a successful 60-second run. T2 records worker
+evidence for the [controls](../../testing.md#synthetic-terminal-demo-acceptance-unperformed):
 stage/chunk/after-return expiry, slow/blocked/full-buffer/partial/error/closed output,
 check-to-write races, one unchanged deadline and clock/suspend behavior. Fake-clock/writer
-tests and later authorized real pipe/process tests have distinct evidence limits. No suspend/
+tests and authorized real pipe/process tests have distinct evidence limits; actual system sleep
+is unobserved and independent acceptance pending. No system-suspend/
 kernel-block experiment is authorized here; no former hard-completion or customer T-08/09 pass.
 
 ## Acceptance Criteria
