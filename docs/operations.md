@@ -16,9 +16,21 @@ deltas, reasons, citations and coverage with terminal control characters escaped
 imports, Store, persisted reports or release package. Public synthetic source on the checkout
 does not qualify its noowners mount for customer evidence or weaken the customer duties below.
 M0/M1–M4 stay incomplete; this scope grants no executable command or implementation authority.
-The original 60-second deadline also remains for the demo. Scheduling/blocked terminal I/O
-leave enforcement unverified; do not substitute D4's decision budget or promise bounded completion.
-Return unresolved conflicts for review before later implementation authorization.
+The founder adopted [T1's full clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
+for this demo only: one 60-second monotonic budget from earliest application entry, before load/
+validation/comparison/Result hashing/rendering, with no stage reset. Disclose excluded interpreter
+startup and document/test the selected clock's suspend behavior. Check before/after potentially
+blocking stages and between bounded computation/output chunks. On observed expiry, initiate no
+further normal work/output, discard un-emitted output, and report fixed E_LIMIT/exit4 when control
+permits. A stage returning late is a timeout even if a complete table/footer is already visible.
+Already accepted bytes are irreversible; callers must observe process outcome alongside output.
+Final check/write/exit races and best-effort diagnostics/cleanup/cancellation can overshoot;
+neither timer firing nor a kill request proves timely termination or delivery. Record elapsed
+time, expiry observation, accepted/partial output, exit and overshoot/cleanup latency, marking
+unknowns. T1 gives up guaranteed demo completion within 60 seconds. Implementation and all
+[prospective controls](testing.md#synthetic-terminal-demo-acceptance-unperformed) are unperformed.
+Customer hard-deadline/privacy/binding/fatal-marker/storage obligations below remain unchanged
+and unmet; D1–D3 and customer-product D4 remain unadopted. Later implementation needs new authority.
 
 ## Storage and execution: current reality
 

@@ -33,6 +33,7 @@ blocked. D1–D4 remain unadopted, noowners storage ineligible, and M0/M1–M4 i
 - [B0 runtime recommendation](docs/decisions/001-runtime.md): Python/Node comparison, observed storage blocker, candidate pins and pending ADR dispositions.
 - [B0a storage protocol](docs/decisions/002-storage-protocol.md): proposed native ABI, target eligibility, fault matrix and explicit no-go guarantees.
 - [Adopted policy and reconciliation](docs/decisions/005-adopted-policy-reconciliation.md): exact authority, clause/file trace, synthetic exception and retained customer gates.
+- [T1 synthetic-demo timeout policy](docs/decisions/016-synthetic-demo-timeout.md): founder-adopted decision budget, lost demo hard-completion guarantee, unperformed controls and unchanged customer deadline.
 
 ## Development workspace
 
