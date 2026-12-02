@@ -26,7 +26,7 @@ quotes and backslashes remain visibly JSON-escaped; retrieved text is inert.
 - Baseline: 7 pass, 1 fail, 0 unknown; candidate: 2 pass, 1 fail, 5 unknown.
 - Evaluated case/assertion coverage: 8/8 versus 3/8. Six aligned pairs, one
   regression, one improvement, one unchanged, five incomparable rows.
-- C01 regresses; C02 improves. C04–C08 explicitly show **COVERAGE LOSS**, including
+- C01 is unchanged; C02 regresses; C03 improves. C04–C08 explicitly show **COVERAGE LOSS**, including
   missing C07 and changed-definition C08. Unknown is not pass.
 - Each determinate assertion retains its exact observed references and values,
   full hashes, operator and expected value. Unknown citation lists stay empty.
@@ -65,7 +65,11 @@ the measurable interval. All subsequent initialization uses the same deadline,
 single comparison (including its hash) are indivisible checked units for these
 small pinned inputs. Expiry inside them is observed on return, including an
 exceptional return. Separate identity hashing, rendering, reads and writes also
-have checks; rendering checks between bounded units.
+have checks; rendering checks between bounded units. Bootstrap checks before/after
+each import, path initialization and entry to normal work, including exceptional
+returns, against the original deadline. Its best-effort diagnostic is attempted
+once; a successful or exceptional late return latches expiry without repeating or
+replacing bytes already accepted by the writer.
 
 Observed expiry latches E_LIMIT/exit4 and suppresses pending normal output.
 Unbuffered partial writes continue only from accepted offsets. Zero, invalid or
@@ -97,6 +101,9 @@ returned after the real 60-second deadline: 80 received/adapter-accepted bytes,
 then E_LIMIT/exit4; parent elapsed 61.044248459 seconds. This is a delayed-return
 adapter using actual anonymous pipes, not a forced kernel stall.
 
-Independent coordinator source/runtime review and fresh blind output triage
-remain pending. These finite controls are not a human pilot, customer readiness,
+First-revision coordinator review identified bootstrap, boundary-test and guide
+corrections; independent verification of those corrections remains pending. Its
+blind reader correctly explained regression, improvement and coverage loss. The
+first response retains exit-code, C05/C06 deeper-cause, count/alignment and verbosity
+uncertainties. These finite controls are not a human pilot, customer readiness,
 native storage qualification, B5 report publication or completion of M0/M1–M4.

@@ -4,11 +4,12 @@ Paper outcomes use the unchanged independent B4 oracle; all expected strings,
 sections and counters below are authored independently of the formatter.
 """
 import copy
+import builtins
 import io
 import json
 from pathlib import Path
-import runpy
 import sys
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -102,6 +103,163 @@ class TriggerBudget(t.Budget):
         if label == self.trigger:
             self.fake.now = self.value
         return super().check(label)
+
+
+def bootstrap_probe(*, late_stage=None, raises=False, clock_boundary=None,
+                    diagnostic_mode=None, initial_clock_error=None, stage_time=LIMIT,
+                    clock_failure=None, run_code=1):
+    """Execute the real entry with inert imports and independently enumerated stages."""
+    source = compile((ROOT / 'scripts/synthetic_demo.py').read_bytes(), 'synthetic_demo.py', 'exec')
+    now, calls, readings, writes = 0, [], [], []
+    def clock():
+        nonlocal now
+        readings.append(now)
+        if len(readings) == 1 and initial_clock_error:
+            raise initial_clock_error
+        if clock_failure and len(readings) == clock_failure[0]:
+            raise clock_failure[1]
+        if len(readings) == clock_boundary:
+            now = LIMIT
+        return now
+    def stage(name):
+        nonlocal now
+        calls.append(name)
+        if name == late_stage:
+            now = stage_time
+            if raises:
+                raise raises if isinstance(raises, BaseException) else ImportError('CANARY')
+        if diagnostic_mode and name == 'import:pathlib':
+            raise ImportError('CANARY')
+    class SearchPath(list):
+        def insert(self, *args):
+            stage('path')
+    def run(start, argv):
+        assert start == 0 and argv == []
+        stage('run')
+        if run_code in (2, 4):
+            writes.append(b'{"code":"E_INTERNAL","location":null,"message":"Demo failed."}\n')
+        return run_code
+    def write(fd, data):
+        nonlocal now
+        assert fd == 2
+        writes.append(data)
+        if diagnostic_mode:
+            now = LIMIT
+            if diagnostic_mode == 'error':
+                raise OSError('CANARY')
+        return len(data)
+    def importing(name, *args, **kwargs):
+        if name == 'time':
+            return SimpleNamespace(monotonic_ns=clock)
+        stage('import:' + name)
+        return {'os': SimpleNamespace(write=write),
+                'sys': SimpleNamespace(path=SearchPath(), argv=['synthetic_demo.py']),
+                'pathlib': SimpleNamespace(Path=Path),
+                'releaselens.terminal': SimpleNamespace(run=run)}[name]
+    ns = {'__file__': str(ROOT / 'scripts/synthetic_demo.py'), '__name__': '__main__',
+          '__builtins__': dict(vars(builtins), __import__=importing)}
+    try:
+        exec(source, ns)
+    except SystemExit as exit_context:
+        return exit_context.code, ns, calls, readings, writes
+    raise AssertionError('missing exit')
+
+
+def boundary_oracle(output, write_size):
+    """A3/A4 schedule from pinned byte lengths and the independently authored grammar.
+
+    No implementation trace is used to choose occurrences, allowed work or bytes.
+    Returns are recorded separately so late successful/exceptional calls share
+    exactly the same post-call oracle, including nested read/render operations.
+    """
+    events, checks, works, accepted = [], {}, [], b''
+    work_counts = {}
+    def checkpoint(label):
+        checks[label] = checks.get(label, 0) + 1
+        events.append(('check', (label, checks[label]), accepted, tuple(works)))
+    def operation(label, body=lambda: None):
+        checkpoint(label + ':before')
+        work_counts[label] = work_counts.get(label, 0) + 1
+        key = (label, work_counts[label])
+        works.append(key)
+        body()
+        events.append(('return', key, accepted, tuple(works)))
+        checkpoint(label + ':after')
+    checkpoint('entry')
+    for owner, size in (('suite', 15670), ('baseline', 39046), ('candidate', 36598)):
+        def read_file():
+            operation('open:' + owner)
+            # The last read is the EOF observation, separate from the last data chunk.
+            for _ in range((size + 4095) // 4096 + 1):
+                operation('read-chunk:' + owner)
+            operation('input-hash:' + owner)
+            checkpoint('close:' + owner + ':before')
+            checkpoint('close:' + owner + ':after')
+        operation('read:' + owner, read_file)
+        operation('load:' + owner)
+    operation('compare')
+    operation('identity')
+    lines = output.splitlines(keepends=True)
+    def render():
+        for line in lines:
+            if line.startswith(b'COUNTS '):
+                checkpoint('render-counts')
+            elif line.startswith(b'"C'):
+                checkpoint('render-row')
+            elif line.startswith(b'SIDE '):
+                if json.loads(line[5:])['owner'] == 'baseline':
+                    checkpoint('render-detail-row')
+            elif line.startswith(b'ASSERTION '):
+                checkpoint('render-outcome')
+            elif line.startswith(b'CITATION '):
+                checkpoint('render-citation')
+            elif line.startswith(b'CONTEXT {'):
+                checkpoint('render-context')
+            elif line.startswith(b'OUTCOME '):
+                checkpoint('elapsed-sample')
+            checkpoint('render-line')
+    operation('render', render)
+    for line in lines:
+        for offset in range(0, len(line), write_size):
+            def accept():
+                nonlocal accepted
+                accepted += line[offset:offset + write_size]
+            operation('write', accept)
+    checkpoint('exit')
+    return events
+
+
+class OccurrenceBudget(t.Budget):
+    def __init__(self, trigger=None, raises=False):
+        self.fake = Clock()
+        super().__init__(0, self.fake)
+        self.trigger, self.raises = trigger, raises
+        self.checks, self.works, self.after_expiry = [], [], []
+        self.check_counts, self.work_counts = {}, {}
+
+    def check(self, label):
+        self.check_counts[label] = self.check_counts.get(label, 0) + 1
+        key = (label, self.check_counts[label])
+        self.checks.append(key)
+        if self.trigger == ('check', key):
+            self.fake.now = LIMIT
+        return super().check(label)
+
+    def work(self, label, function, *args):
+        if self.expired:
+            self.after_expiry.append(label)
+        self.work_counts[label] = self.work_counts.get(label, 0) + 1
+        key = (label, self.work_counts[label])
+        self.works.append(key)
+        value = function(*args)
+        if self.trigger == ('return', key):
+            self.fake.now = LIMIT
+            if self.raises:
+                raise OSError('CANARY')
+        return value
+
+    def call(self, label, function, *args):
+        return super().call(label, self.work, label, function, *args)
 
 
 class TerminalTests(unittest.TestCase):
@@ -233,21 +391,59 @@ class TerminalTests(unittest.TestCase):
                 self.assertEqual(json.loads(err)['code'], 'E_LIMIT' if isinstance(exc, MemoryError) else 'E_INTERNAL')
 
     def test_expiry_every_recorded_stage_and_chunk_boundary(self):
-        baseline = TriggerBudget()
-        self.run_demo(budget=baseline)
-        labels = set(baseline.labels)
-        for required in ('compare:before', 'compare:after', 'identity:before', 'identity:after',
-                         'render:before', 'render:after', 'write:before', 'write:after', 'exit'):
-            self.assertIn(required, labels)
-        for label in labels:
-            with self.subTest(label=label):
-                b = TriggerBudget(label)
-                code, out, err = self.run_demo(budget=b)
-                self.assertEqual(code, 4)
-                self.assertEqual(json.loads(err), LIMIT_ERROR)
-                self.assertTrue(self.expected.startswith(out))
-                self.assertEqual(b.deadline_ns, LIMIT)
-                self.assertTrue(b.expired)
+        from contextlib import ExitStack
+        for write_size in (4096, 256):
+            events = boundary_oracle(self.expected, write_size)
+            checks = [key for kind, key, _, _ in events if kind == 'check']
+            # Full-write and bounded-partial-write runs both cover every occurrence.
+            controls = [(None, False, self.expected, events[-1][3])]
+            controls += [((kind, key), raises, prefix, work)
+                         for kind, key, prefix, work in events
+                         for raises in ((False, True) if kind == 'return' else (False,))]
+            for trigger, raises, prefix, allowed_work in controls:
+                with self.subTest(write_size=write_size, trigger=trigger, raises=raises):
+                    b = OccurrenceBudget(trigger, raises)
+                    accepted = bytearray()
+                    handles = []
+                    def writer(data):
+                        accepted.extend(data[:write_size])
+                        return min(write_size, len(data))
+                    def opener(path, *args, **kwargs):
+                        def opened():
+                            handle = open(path, *args, **kwargs)
+                            handles.append(handle)
+                            return handle
+                        return b.work('open:' + path.stem, opened)
+                    with ExitStack() as stack:
+                        # These normal formatter calls are not cleanup. Any call after
+                        # the observed-expiry latch is a failure even if run catches it.
+                        for name in ('json_text', 'resolve', '_required_citations', 'normal_exit'):
+                            original = getattr(t, name)
+                            def guarded(*args, _name=name, _fn=original, **kwargs):
+                                if b.expired and not (_name == 'json_text' and args[0] == LIMIT_ERROR):
+                                    b.after_expiry.append(_name)
+                                return _fn(*args, **kwargs)
+                            stack.enter_context(patch.object(t, name, side_effect=guarded))
+                        try:
+                            code, out, err = self.run_demo(budget=b, write=writer, opener=opener)
+                        finally:
+                            # A fault-injected opener can raise after obtaining a handle
+                            # but before giving it to the adapter; the test owns that handle.
+                            for handle in handles:
+                                handle.close()
+                    self.assertEqual(bytes(accepted), prefix)
+                    self.assertEqual(out, b'')
+                    self.assertEqual(tuple(b.works), allowed_work)
+                    self.assertEqual(b.after_expiry, [])
+                    self.assertEqual(b.deadline_ns, LIMIT)
+                    if trigger is None:
+                        self.assertEqual((code, err, b.checks), (1, b'', checks))
+                    else:
+                        self.assertEqual((code, json.loads(err)), (4, LIMIT_ERROR))
+                        self.assertTrue(b.expired)
+                        if trigger[0] == 'check':
+                            stop = checks.index(trigger[1]) + 1
+                            self.assertEqual(b.checks[:stop], checks[:stop])
         for now, expected in ((LIMIT - 1, 1), (LIMIT, 4)):
             b = TriggerBudget('entry', now)
             self.assertEqual(self.run_demo(budget=b)[0], expected)
@@ -310,28 +506,82 @@ class TerminalTests(unittest.TestCase):
             with self.assertRaises(ValueError): t.resolve(inputs, citation)
 
     def test_bootstrap_clock_import_resource_and_deadline(self):
-        import builtins
-        original_import = builtins.__import__
-        for failure, clock_values, expected in (
-                (ImportError('CANARY'), [0, 1], 'E_INTERNAL'),
-                (ImportError('CANARY'), [0, LIMIT], 'E_LIMIT'),
-                (MemoryError('CANARY'), [0, 1], 'E_LIMIT'),
-                (None, [MemoryError('CANARY')], 'E_LIMIT'),
-                (None, [OSError('CANARY')], 'E_INTERNAL')):
-            output = bytearray()
-            def importer(name, *args, **kwargs):
-                if name == 'releaselens.terminal' and failure is not None:
-                    raise failure
-                return original_import(name, *args, **kwargs)
-            def writer(fd, data):
-                self.assertEqual(fd, 2); output.extend(data); return len(data)
-            with patch('builtins.__import__', side_effect=importer), \
-                    patch('time.monotonic_ns', side_effect=clock_values), patch('os.write', side_effect=writer):
-                with self.assertRaises(SystemExit) as exit_context:
-                    runpy.run_path(str(ROOT / 'scripts/synthetic_demo.py'), run_name='__main__')
-            self.assertEqual(exit_context.exception.code, 4)
-            self.assertEqual(json.loads(output)['code'], expected)
-            self.assertNotIn(b'CANARY', output)
+        for error, expected in ((MemoryError('CANARY'), 'E_LIMIT'), (OSError('CANARY'), 'E_INTERNAL')):
+            code, ns, calls, readings, writes = bootstrap_probe(initial_clock_error=error)
+            self.assertEqual(code, 4)
+            self.assertEqual(json.loads(b''.join(writes))['code'], expected)
+            self.assertNotIn(b'CANARY', b''.join(writes))
+
+    def test_bootstrap_stage_returns_suppress_later_initialization(self):
+        stages = ['import:os', 'import:sys', 'import:pathlib', 'path', 'import:releaselens.terminal', 'run']
+        for index, stage in enumerate(stages):
+            for raises in (False, True):
+                with self.subTest(stage=stage, raises=raises):
+                    code, ns, calls, readings, writes = bootstrap_probe(late_stage=stage, raises=raises)
+                    # An os import retry is allowed only for best-effort error reporting.
+                    normal = [c for i, c in enumerate(calls) if c != 'import:os' or i == 0]
+                    self.assertEqual(normal, stages[:index + 1])
+                    self.assertEqual(code, 4)
+                    self.assertTrue(ns.get('_limit'))
+                    self.assertTrue(ns.get('_expired'))
+                    self.assertEqual(ns.get('_deadline_ns'), LIMIT)
+                    if writes:
+                        self.assertEqual(json.loads(b''.join(writes)), LIMIT_ERROR)
+
+    def test_bootstrap_late_diagnostic_is_observed_without_repeating_bytes(self):
+        for mode in ('success', 'error'):
+            code, ns, calls, readings, writes = bootstrap_probe(diagnostic_mode=mode)
+            self.assertEqual(code, 4)
+            self.assertEqual(len(writes), 1)
+            self.assertEqual(json.loads(writes[0])['code'], 'E_INTERNAL')
+            self.assertEqual(readings[-1], LIMIT)
+            self.assertTrue(ns.get('_limit'))
+            self.assertTrue(ns.get('_expired'))
+            self.assertNotIn('run', calls)
+
+    def test_bootstrap_before_and_after_each_boundary(self):
+        stages = ['import:os', 'import:sys', 'import:pathlib', 'path', 'import:releaselens.terminal', 'run']
+        for index in range(len(stages)):
+            for after in (False, True):
+                # Initial acquisition, then one before/after pair per normal stage.
+                code, ns, calls, readings, writes = bootstrap_probe(clock_boundary=2 + 2 * index + after)
+                normal = [c for i, c in enumerate(calls) if c != 'import:os' or i == 0]
+                allowed = stages[:index + after]
+                if not allowed:
+                    # The only import permitted after entry expiry is diagnostic os.
+                    normal = [c for c in normal if c != 'import:os']
+                self.assertEqual(normal, allowed)
+                self.assertEqual(code, 4)
+                self.assertEqual(ns['_deadline_ns'], LIMIT)
+                self.assertTrue(ns['_expired'])
+                self.assertEqual(json.loads(b''.join(writes)), LIMIT_ERROR)
+
+    def test_bootstrap_resource_clock_failures_and_error_return(self):
+        stages = ['import:os', 'import:sys', 'import:pathlib', 'path', 'import:releaselens.terminal', 'run']
+        for stage in stages:
+            code, ns, calls, readings, writes = bootstrap_probe(
+                late_stage=stage, raises=MemoryError('CANARY'), stage_time=0)
+            self.assertEqual(code, 4)
+            self.assertTrue(ns['_limit'])
+            self.assertFalse(ns['_expired'])
+            self.assertNotIn('run', calls if stage != 'run' else calls[:-1])
+            if writes:
+                self.assertEqual(json.loads(b''.join(writes)), LIMIT_ERROR)
+        for boundary in range(2, 14):
+            for error in (OSError('CANARY'), MemoryError('CANARY')):
+                code, ns, calls, readings, writes = bootstrap_probe(clock_failure=(boundary, error))
+                self.assertEqual(code, 4)
+                self.assertEqual(ns['_limit'], isinstance(error, MemoryError))
+                expected = 'E_LIMIT' if isinstance(error, MemoryError) else 'E_INTERNAL'
+                self.assertEqual(json.loads(b''.join(writes))['code'], expected)
+                self.assertNotIn(b'CANARY', b''.join(writes))
+        for run_code in (2, 4):
+            code, ns, calls, readings, writes = bootstrap_probe(late_stage='run', run_code=run_code)
+            self.assertEqual(code, 4)
+            self.assertTrue(ns['_expired'])
+            self.assertEqual(len(writes), 1)  # Already accepted adapter diagnostic, no repeat.
+        code, ns, calls, readings, writes = bootstrap_probe(late_stage='import:os', stage_time=LIMIT - 1)
+        self.assertEqual((code, calls, writes), (1, stages, []))
 
     def test_late_write_exception_checks_expiry_before_error_classification(self):
         budget = TriggerBudget()
