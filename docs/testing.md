@@ -1,12 +1,14 @@
 # Testing and evaluation plan
 
-Status: proposed product tests and targets; no product code, benchmark, or model exists.
+Status: customer targets remain proposed. Pure B2–B4 and the fixed T2 terminal controls
+exist; [Decision017](decisions/017-synthetic-terminal-demo.md) records observed synthetic
+evidence and pending independent review. No customer benchmark or model exists.
 Foundation and [B0b research checks](decisions/003-json-conformance.md) run; the latter
 are finite parser/JCS controls, not product tests or runtime qualification. Requirements: [PRD](product.md); expected semantics:
 [evidence contract](evidence-contract.md); component boundaries: [SDD](specs/001-mvp/solution-design.md).
 The founder adopted N1–N4 and synthetic-terminal scope/sequence/AI deferral; [B0d](decisions/005-adopted-policy-reconciliation.md)
 records the decisions; normative reconciliation merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19). All new oracles below remain
-unperformed. B0b's 105 historical controls, including lexical N2, do not validate replacement
+prospective unless covered by a later scoped decision. B0b's 105 historical controls, including lexical N2, do not validate replacement
 N2 normalization/reparse or expanded N4 artifact accounting. Foundation policy tests do not either.
 
 ## Existing checks
@@ -75,7 +77,8 @@ eight reviewed rows, including missing/changed cases, with both outcomes, deltas
 citations and expected-suite coverage. Escape terminal control characters. Ten identical
 comparisons must produce the same Result hash; an independent reviewer must explain the
 regression and coverage loss without author interpretation. Record failed explanations.
-These are future criteria, not evidence of usability, demand or policy correctness.
+T2 implements these display controls; independent blind triage remains pending.
+These are not evidence of human usability, demand or policy correctness.
 
 Retain T-03–06 tri-state, alignment and eligibility semantics: request is not completion or
 independently sourced effect; bind subject/value to one record with eligible source/time.
@@ -90,7 +93,9 @@ to that later product; R5/R7 and fatal-marker oracles are not weakened by this d
 
 The founder adopted [T1's full clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
 on 2026-11-23 for this fixed bundled demo only. It gives up guaranteed completion within 60 seconds.
-**All T1 controls below are prospective and unperformed**, not implementation or passing evidence:
+The historical heading is retained for links. [T2](decisions/017-synthetic-terminal-demo.md)
+now records fake-clock and real-process controls against the obligations below;
+actual system sleep and independent acceptance remain unverified:
 
 - Start one 60-second monotonic budget at earliest application entry, before input loading/
   validation, comparison, Result hashing and rendering. Test one unchanged deadline across
@@ -120,7 +125,8 @@ on 2026-11-23 for this fixed bundled demo only. It gives up guaranteed completio
 Retain all eight-row/citation/count/coverage-loss/escaping/ten-repeat/independent-triage
 obligations above. T1 controls replace none of them and cannot pass the former hard-completion
 oracle or full customer T-08/09. D1–D3 and customer-product D4 remain unadopted. Exact terminal
-API, output grammar, chunk bounds, process control and executable tests need a later approved scope.
+API, grammar, chunk bounds and executable controls are now supplied by approved T2;
+the [guide](synthetic-demo.md) and Decision017 separate measured from unobserved controls.
 
 ## Fixtures and review discipline
 
@@ -182,10 +188,10 @@ text in diagnostics, including secret-like argv and unknown JSON keys.
 
 The adopted [T1 decision](decisions/016-synthetic-demo-timeout.md) resolves the demo-policy
 conflict by giving up its hard 60-second completion guarantee. Its observed-expiry decision
-budget and controls above remain unimplemented/unperformed. The original customer hard
+budget now has T2 worker evidence, with independent review pending. The original customer hard
 deadline remains unchanged and unmet; D1–D3 and customer-product D4 remain unadopted.
 
-Nothing here is measured. On a 100-case/10-assertion fixture with <=10 MiB total inputs,
+The customer targets in this section are unmeasured. On a 100-case/10-assertion fixture with <=10 MiB total inputs,
 target <=10 seconds and <=512 MiB peak RSS for each of 10 local runs. Proposed hard limits
 for the customer product are in the contract, including a 60-second deadline. A resource
 failure is an operational error, never a comparison pass. Report both cold and warm pendrive readings and outliers.

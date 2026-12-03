@@ -1,6 +1,7 @@
 # Local operations and recovery
 
-Product operations remain a plan; no application, package, or model integration exists.
+Customer operations remain a plan. The fixed [synthetic demo](synthetic-demo.md)
+exists with worker evidence and pending independent acceptance; no package or model integration exists.
 The persistent development worker is provisioned and verified in [issue #9](https://github.com/Himanshu-singh04/releaselens/issues/9).
 [Development](development.md) governs delivery
 approval; [roadmap](roadmap.md) gates implementation; [testing](testing.md) defines verification.
@@ -15,7 +16,8 @@ Use only bundled reviewed synthetic inputs and a fixed baseline/candidate, displ
 deltas, reasons, citations and coverage with terminal control characters escaped. No customer/path
 imports, Store, persisted reports or release package. Public synthetic source on the checkout
 does not qualify its noowners mount for customer evidence or weaken the customer duties below.
-M0/M1–M4 stay incomplete; this scope grants no executable command or implementation authority.
+M0/M1–M4 stay incomplete. Separately approved [T2](decisions/017-synthetic-terminal-demo.md)
+supplies the fixed command only; it grants no customer implementation authority.
 The founder adopted [T1's full clause](decisions/016-synthetic-demo-timeout.md#exact-adopted-t1-clause)
 for this demo only: one 60-second monotonic budget from earliest application entry, before load/
 validation/comparison/Result hashing/rendering, with no stage reset. Disclose excluded interpreter
@@ -27,8 +29,8 @@ Already accepted bytes are irreversible; callers must observe process outcome al
 Final check/write/exit races and best-effort diagnostics/cleanup/cancellation can overshoot;
 neither timer firing nor a kill request proves timely termination or delivery. Record elapsed
 time, expiry observation, accepted/partial output, exit and overshoot/cleanup latency, marking
-unknowns. T1 gives up guaranteed demo completion within 60 seconds. Implementation and all
-[prospective controls](testing.md#synthetic-terminal-demo-acceptance-unperformed) are unperformed.
+unknowns. T1 gives up guaranteed demo completion within 60 seconds. T2 records implementation
+and observed controls; independent review and actual system-sleep observation remain pending.
 Customer hard-deadline/privacy/binding/fatal-marker/storage obligations below remain unchanged
 and unmet; D1–D3 and customer-product D4 remain unadopted. Later implementation needs new authority.
 
@@ -75,9 +77,10 @@ require separate evidence. No Windows/Linux product support is promised.
 Future package must include built code, contract/version metadata, license inventory, and
 reviewed synthetic examples, plus reproducible lockfile/build provenance and checksums.
 No customer evidence, credentials, model weights, caches, or session history in releases.
-Install/build/product commands do not exist. [CONTRIBUTING](../CONTRIBUTING.md) lists foundation
+Customer install/build commands do not exist. [CONTRIBUTING](../CONTRIBUTING.md) lists foundation
 commands; [B0b research](decisions/003-json-conformance.md) has separate
-historical controls. No demo command, installer or automatic updater exists.
+historical controls. Use the fixed [demo guide](synthetic-demo.md) for the synthetic-only
+command and exit meanings; no installer or automatic updater exists.
 
 Earlier evidence/output placement suggestions under ignored local-data/ and artifacts/
 in this checkout are **blocked on this mount**: B0's read-only `diskutil info -plist
