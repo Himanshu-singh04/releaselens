@@ -12,12 +12,17 @@ merged in [PR #19](https://github.com/Himanshu-singh04/releaselens/pull/19).
 D1–D3 and customer-product D4 remain unadopted; the B0c recommendation bundle was not adopted.
 The founder adopted [T1](decisions/016-synthetic-demo-timeout.md) on 2026-11-23 for the fixed
 synthetic demo only; [T2](decisions/017-synthetic-terminal-demo.md) now supplies the
-fixed implementation and worker controls, pending independent review and blind triage.
+fixed implementation and worker controls. [PR43 acceptance](https://github.com/Himanshu-singh04/releaselens/pull/43#issuecomment-7352058008)
+and [merged main CI](https://github.com/Himanshu-singh04/releaselens/actions/runs/47036338104) establish completed synthetic work.
 None completes M0 or delivers a product milestone. Dependencies are gates, not calendar promises. Scope is in the
 [PRD](product.md), contracts in the [SDD](specs/001-mvp/solution-design.md), tests in
 [testing](testing.md), and local execution/recovery in [operations](operations.md).
 
 ## Ordered milestones
+
+[CD1 buyer-discovery preparation](research/customer-discovery-plan.md) proposes the next
+bounded learning round. Contact, records handling and execution require separate approval;
+its decision rules do not adopt customer requirements or pilot acceptance thresholds.
 
 Adopted exception: “After reviewed schema adoption, B1 source-only synthetic definitions may precede M0.
 After scoped runtime/JCS validation, separately authorized pure Contract/Evaluator/terminal-renderer
