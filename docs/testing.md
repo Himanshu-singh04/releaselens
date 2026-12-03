@@ -2,7 +2,11 @@
 
 Status: customer targets remain proposed. Pure B2–B4 and the fixed T2 terminal controls
 exist; [Decision017](decisions/017-synthetic-terminal-demo.md) records observed synthetic
-evidence and pending independent review. No customer benchmark or model exists.
+evidence; [PR43 acceptance](https://github.com/Himanshu-singh04/releaselens/pull/43#issuecomment-7352058008)
+and [main CI](https://github.com/Himanshu-singh04/releaselens/actions/runs/47036338104) complete its synthetic review.
+No customer benchmark or model exists. [CD1 preparation](research/customer-discovery-plan.md)
+separates uncoached comprehension from proposed discovery evidence; execution and its
+decision rules require separate approval and do not replace the customer targets below.
 Foundation and [B0b research checks](decisions/003-json-conformance.md) run; the latter
 are finite parser/JCS controls, not product tests or runtime qualification. Requirements: [PRD](product.md); expected semantics:
 [evidence contract](evidence-contract.md); component boundaries: [SDD](specs/001-mvp/solution-design.md).
