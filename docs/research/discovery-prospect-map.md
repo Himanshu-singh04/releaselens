@@ -42,7 +42,7 @@ of access to the relevant role. No numerical sales likelihood is assigned.
 | 1 | Airtable / `airtable.com` | AI support via chat and email; testing and simulations during rollout | Most explicit recent account of rollout controls and support-optimization roles. Mature enterprise support architecture may already cover the job; only a sales-oriented business route was verified. |
 | 2 | Dr. Bronner's / `drbronner.com` | Ecommerce support, order-status questions, email-to-chat expansion and returns tooling | Updated account describes continued agent operation and evidence-bearing integrations. Reported automation combines AI Agent, Flows and self-service; no release evaluation procedure established. |
 | 3 | Orthofeet / `orthofeet.com` | Tier-1 support across a retail/ecommerce business, with human handling of nuanced questions | Explicit agent use and a favorable account of existing operations. Older source, little evaluation detail and only a consumer help route found. |
-| 4 | SiriusXM / `siriusxm.com` | Subscription support involving radio refresh, payments and billing information | Strong policy/outcome-alignment and production-testing detail, but the oldest account and a large-enterprise fit/access gap. Current scope and deployment remain especially uncertain. |
+| 4 | SiriusXM / `siriusxm.com` | Earlier rules-based chatbot; later generative agent with identified radio-refresh, payment and billing use cases | Historical lead: policy/outcome-matching work belongs to the earlier chatbot; Sierra separately reports business-requirement alignment and production testing for the generative agent. No carryover of methods established. Oldest account and large-enterprise fit/access gap; current scope and deployment remain especially uncertain. |
 
 ### 1. Airtable
 
@@ -161,21 +161,29 @@ Organization-only excerpt:
 > service experience, and potentially contain more calls. SiriusXM worked with Sierra
 > to build their first generative AI agent.
 
-**Source claim:** the account describes gathering documentation and aligning official policies
-across teams so self-service outcomes matched live support. It describes agent use cases for
-radio refresh, payments and billing updates, and says the agent began testing top use cases
-in production. That reports operational testing, not verified completion of all those actions
-or evidence that the same production deployment continues today.
+**Source claim:** for the **earlier rules-based chatbot**, Sierra describes gathering
+documentation, aligning official policies across teams and working to match self-service
+outcomes to live support. The team translated that information into chatbot rules.
+
+For the **later generative agent**, Sierra separately says the agent aligned with business
+requirements and began testing top use cases in production. The account identifies radio
+refresh, payments and billing updates as use cases, but does not establish which of them
+were tested or that all proposed actions were tested or completed. It does not establish
+that the earlier chatbot's methods carried over or that the deployment continues today.
 
 **Role category to investigate:** Listener Care automation/AI-support owner with a billing-policy
-or support-quality partner. **Fit inference:** policy/outcome equivalence and testing of
-business actions relate closely to CD1's evidence question. Large scale and the age of the
-account make this a lower-priority research lead rather than a presumed near-term participant.
+or support-quality partner. **Fit inference:** the reported generative-agent business-requirement
+alignment and start of production testing suggest asking what evidence informed those decisions.
+The earlier chatbot's policy/outcome-matching work is historical context, not an established
+evaluation method for the generative agent. Large scale and the age of the account make this
+a lower-priority historical lead rather than a presumed near-term participant.
 
 **Counterevidence and unknowns:** Sierra describes appreciation for its quality and a more
-capable service experience. The reported policy-alignment work could already address the
-proposed job. Historical chatbot limitations do not establish a current agent gap, release
-frequency, access to evidence, independent buying authority or interest in another tool.
+capable service experience; the existing solution may suffice. Whether the earlier chatbot's
+documentation, policy-alignment or outcome-matching methods carried over to the generative
+agent remains unknown. Neither that earlier work nor historical chatbot limitations establish
+a current agent gap, evaluation method, release frequency, access to evidence, independent
+buying authority or interest in another tool.
 
 **Business/research channel: unknown.** General page C4:
 [SiriusXM Contact Us](https://www.siriusxm.com/contact-us), retrieved2026-12-03, HTTP200;
@@ -187,10 +195,13 @@ No individual contact details, accounts or form interactions were collected.
 
 The shortlist covers software-platform support, household-products ecommerce, footwear
 retail and audio subscriptions. Reported operations range from informational tier-1 support
-to returns integrations and proposed/tested billing actions. Evaluation detail varies:
-Airtable's account mentions testing/simulations and interaction grading; SiriusXM's older
-account describes policy/outcome alignment and production testing. The two Gorgias accounts
-report automation targets and outcomes but establish no specific release-evaluation method.
+to returns integrations and identified billing use cases. Evaluation detail varies:
+Airtable's account mentions testing/simulations and interaction grading. SiriusXM's older
+account attributes documentation gathering, policy alignment and live-support outcome matching
+to its earlier rules-based chatbot; it separately reports business-requirement alignment and
+the start of production testing for the later generative agent. It does not establish method
+carryover or which identified actions were tested. The two Gorgias accounts report automation
+targets and outcomes but establish no specific release-evaluation method.
 Missing method details are unknown, not evidence that evaluation is absent.
 
 These are mostly favorable accounts of existing tools. They offer possible counterexamples
